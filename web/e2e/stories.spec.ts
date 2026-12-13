@@ -27,6 +27,8 @@ function watch(page: Page): string[] {
 async function axe(page: Page, label: string): Promise<void> {
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });
+    // The cards rise in with a staggered fade: axe must see the settled colours, not a half-faded frame.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(r.violations, `${label} (${scheme})`).toEqual([]);
   }

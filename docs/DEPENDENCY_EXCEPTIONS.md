@@ -9,8 +9,16 @@ daily scheduled run catches a lapse when nothing was pushed.
 
 | Ecosystem | Package | Version | Published | Advisory | Recorded | Expires |
 |---|---|---|---|---|---|---|
+| go-toolchain | go | 1.27.5 | 2026-12-04 | GO-2026-7052, GO-2026-7051, GO-2026-7049, GO-2026-7038 | 2026-12-14 | 2027-03-31 |
+| go | golang.org/x/net | v0.64.0 | 2026-12-08 | GO-2026-7052, GO-2026-7051 | 2026-12-14 | 2027-03-31 |
 
-None in use. The last three (minimatch 11.0.3, @isaacs/nonrecursive-glob-match 1.0.3 and
+go 1.27.4 and golang.org/x/net v0.62.0 have four standard-library and two x/net
+vulnerabilities that govulncheck reports as reachable from the worker (HTTP/2, IDNA and
+JSON decoding). go 1.27.5 and x/net v0.64.0 fix them and pass the 14-day rule on
+2026-12-18 and 2026-12-22; remove these rows after that. x/net v0.64.0 also lifts x/sync,
+x/sys and x/text to releases already past 14 days.
+
+Before 2026-12-14: none in use. The last three (minimatch 11.0.3, @isaacs/nonrecursive-glob-match 1.0.3 and
 golang.org/x/net v0.62.0) were removed on 2026-11-18, all past 14 days; the removal was due on
 11 and 12 November and the daily check was red until then.
 
