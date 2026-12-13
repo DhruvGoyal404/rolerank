@@ -14,8 +14,9 @@ None in use. The last three (minimatch 11.0.3, @isaacs/nonrecursive-glob-match 1
 golang.org/x/net v0.62.0) were removed on 2026-11-18, all past 14 days; the removal was due on
 11 and 12 November and the daily check was red until then.
 
-minimatch comes in through ESLint, which declares `^10`, so it's forced with an npm
-override in `api` and `web`. It's a development dependency only, and
+minimatch and cross-spawn come in through ESLint, which declares vulnerable ranges, so
+they're forced with npm overrides in `api` and `web` (since 2026-12-14: minimatch 11.0.9 and
+cross-spawn 7.1.2, for the advisories published 2026-12-01 to 12-04). It's a development dependency only, and
 `@isaacs/nonrecursive-glob-match` is required by that fix. ESLint and typescript-eslint
 were tested with it, including a negative control. When ESLint declares a fixed range
 itself, drop the override.
@@ -32,14 +33,23 @@ advisory no longer appears, so the entry goes as soon as the fix is in.
 
 | Where | Package | Advisory | Recorded | Expires |
 |---|---|---|---|---|
-| infra | minimatch | GHSA-g3hv-75wg-m249 | 2026-11-09 | 2026-12-15 |
+| api | minimatch | GHSA-3924-r96c-gp9w | 2026-12-14 | 2026-12-31 |
+| web | minimatch | GHSA-3924-r96c-gp9w | 2026-12-14 | 2026-12-31 |
+| infra | minimatch | GHSA-3924-r96c-gp9w | 2026-12-14 | 2027-03-31 |
 
-minimatch 10.2.6 is bundled inside aws-cdk-lib (every release up to 2.275.0, checked
-2026-11-09), so an npm override can't replace it. It runs only when `cdk synth` builds the
-templates, on our own configuration and file paths, never on input from users, and never on
-the host. Remove the entry as soon as an aws-cdk-lib release that bundles minimatch 11.0.1 or
-later passes the 14-day rule, and by 2026-12-15 in any case. The owner accepted it on
-2026-11-09.
+GHSA-3924-r96c-gp9w (low, published 2026-12-04) affects minimatch 11.0.6 to 11.0.9 and is
+fixed in 11.0.10, which passes the 14-day rule on 2026-12-14 at 19:40 UTC.
+- `api` and `web` force minimatch with an override (ESLint, development only): set both
+  overrides to 11.0.10 then and remove their rows.
+- `infra`: aws-cdk-lib 2.278.0 (the newest past the 14-day rule) bundles minimatch 11.0.9,
+  which an npm override can't replace. It runs only when `cdk synth` builds the templates,
+  on our own configuration, never on the host. Remove the row once an aws-cdk-lib release
+  that bundles minimatch 11.0.10 or later passes the 14-day rule.
+
+minimatch GHSA-g3hv-75wg-m249 was accepted for `infra` on 2026-11-09 and removed on
+2026-12-14: aws-cdk-lib 2.278.0 bundles the fixed minimatch 11.0.9. Its schema override,
+`@aws-cdk/cloud-assembly-schema`, moved from 55.2.0 to 55.7.0, the newest that 2.278.0
+accepts (`^55.6.0`) past the 14-day rule.
 
 picomatch GHSA-fc5q-39xc-vjpf was accepted for `api` and `web` on 2026-11-18 and removed the
 next day: GitHub withdrew the advisory on 2026-11-18 at 15:38 UTC, so npm audit no longer

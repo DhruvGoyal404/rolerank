@@ -378,7 +378,7 @@ too young on 2026-10-31.
 | AWS SDK | @aws-sdk/client-* | 3.1152.0 | 3.1161.0 | S3, SSM, SES |
 | Web | React / React DOM | 19.3.1 | | |
 | Build | Vite | 8.3.4 | 8.3.5 | |
-| Routing | react-router | 8.4.0 | 8.5.1 | |
+| Routing | react-router | 8.5.3 (2026-12-14, for two advisories) | | |
 | Data fetching | @tanstack/react-query | 5.104.3 | 5.105.0 | |
 | CSS | tailwindcss | 4.3.3 | | |
 | Unit tests | Vitest | 5.0.5 | | |
